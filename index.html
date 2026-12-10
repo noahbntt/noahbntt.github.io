@@ -518,8 +518,283 @@ footer {
 }
 .lightbox-close:hover { color: var(--cream); }
 
+
+/* ── PILL BADGE "PRESETS" ── */
+.presets-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cream);
+  color: #0b0c0e;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 6px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.presets-pill::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #0b0c0e;
+  opacity: 0.8;
+}
+.presets-pill:hover {
+  background: var(--accent-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.hero-title-row .presets-pill { position: relative; top: 4px; }
+.nav-mobile-brand { display: flex; align-items: center; gap: 10px; }
+.nav-mobile-brand .presets-pill { font-size: 9px; padding: 5px 9px; }
+
+/* ── SECTION PRESETS ── */
+.presets-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 28px;
+  max-width: 980px;
+}
+
+.ba-viewer { width: 100%; }
+
+.ba-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface);
+  cursor: ew-resize;
+  touch-action: pan-y;           /* le scroll vertical reste possible sur mobile */
+  user-select: none;
+  -webkit-user-select: none;
+  --pos: 50%;
+}
+.ba-slider img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.ba-after {
+  clip-path: inset(0 0 0 var(--pos));
+  -webkit-clip-path: inset(0 0 0 var(--pos));
+}
+.ba-slider.is-switching img { opacity: 0; }
+.ba-slider img { transition: opacity 0.25s ease; }
+
+.ba-label {
+  position: absolute; top: 12px;
+  z-index: 3;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: rgba(11, 12, 14, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 5px 9px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.ba-label.before { left: 12px; }
+.ba-label.after  { right: 12px; }
+
+.ba-handle {
+  position: absolute; top: 0; bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--cream);
+  z-index: 4;
+  outline: none;
+}
+.ba-knob {
+  position: absolute; top: 50%; left: 50%;
+  width: 38px; height: 38px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--cream);
+  color: #0b0c0e;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+.ba-knob svg {
+  width: 18px; height: 18px;
+  stroke: currentColor; fill: none;
+  stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.ba-slider.dragging .ba-knob,
+.ba-handle:focus-visible .ba-knob { transform: translate(-50%, -50%) scale(1.12); }
+
+/* Placeholder si l'image n'existe pas encore */
+.ba-slider.no-img::after {
+  content: 'Ajoutez vos images preset' attr(data-n);
+  position: absolute; left: 0; right: 0; bottom: 14px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  z-index: 2;
+}
+
+/* Sélecteur 1-8 */
+.preset-picker {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.preset-btn {
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.preset-btn:hover {
+  color: var(--cream);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.preset-btn.active {
+  background: var(--cream);
+  color: #0b0c0e;
+  border-color: var(--cream);
+}
+.preset-btn:focus-visible,
+.buy-btn:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+
+.preset-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+/* Texte produit */
+.product-info { padding-top: 4px; }
+.product-eyebrow {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.product-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+.product-desc {
+  font-weight: 300;
+  line-height: 1.8;
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 24px;
+  max-width: 460px;
+}
+.product-details {
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.product-details li {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.product-details li::before {
+  content: '';
+  width: 16px; height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.product-details strong { color: var(--cream); font-weight: 600; }
+
+.buy-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.buy-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--cream);
+  color: #0b0c0e;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 30px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.buy-btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.buy-btn svg {
+  width: 14px; height: 14px;
+  stroke: currentColor; fill: none;
+  stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.buy-price {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--cream);
+}
+.buy-note {
+  margin-top: 16px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
 /* ── RESPONSIVE ── */
+@media (max-width: 1200px) {
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 12px; }
+}
+
 @media (max-width: 1024px) {
+  .presets-layout { gap: 36px; }
   .gallery { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .hub-card { width: calc(33.333% - 8px); }
   .category-hub { gap: 12px; }
@@ -533,6 +808,17 @@ footer {
   .hero-content { padding: 34px 24px; gap: 12px; }
   .hero-socials-left { position: static; justify-content: center; }
   .hero-title { font-size: 28px; } 
+  .hero-title-row { gap: 10px; }
+  .hero-title-row .presets-pill { top: 2px; }
+
+  .presets-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 20px; }
+  .ba-viewer { max-width: 460px; margin: 0 auto; width: 100%; }
+  .preset-picker { gap: 6px; }
+  .preset-btn { font-size: 13px; }
+  .buy-btn { width: 100%; }
+  .buy-row { flex-direction: column; align-items: stretch; gap: 14px; }
+  .buy-price { text-align: center; }
+  .buy-note { text-align: center; }
 
   .category-hub { gap: 10px; margin-top: 12px; }
   .hub-card { width: calc(50% - 5px); height: 100px; }
@@ -567,13 +853,17 @@ footer {
     <li><a href="#diamondleague" data-section="diamondleague">Diamond League 2026<span class="nav-dot"></span></a></li>
     <li><a href="#paris2024" data-section="paris2024">Paris 2024<span class="nav-dot"></span></a></li>
     <li><a href="#astrophoto" data-section="astrophoto">Astrophotographie<span class="nav-dot"></span></a></li>
+    <li><a href="#presets" data-section="presets">Presets<span class="nav-dot"></span></a></li>
     <li><a href="#about" data-section="about">À propos<span class="nav-dot"></span></a></li>
     <li><a href="#contact" data-section="contact">Contact<span class="nav-dot"></span></a></li>
   </ul>
 </nav>
 
 <div class="nav-mobile">
-  <a class="nav-mobile-logo" href="#top">noahbntt</a>
+  <div class="nav-mobile-brand">
+    <a class="nav-mobile-logo" href="#top">noahbntt</a>
+    <a class="presets-pill" href="#presets">Presets</a>
+  </div>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -586,6 +876,7 @@ footer {
   <a href="#diamondleague" class="mobile-link">Diamond League 2026</a>
   <a href="#paris2024" class="mobile-link">Paris 2024</a>
   <a href="#astrophoto" class="mobile-link">Astrophotographie</a>
+  <a href="#presets" class="mobile-link">Presets</a>
   <a href="#about" class="mobile-link">À propos</a>
   <a href="#contact" class="mobile-link">Contact</a>
 </div>
@@ -601,7 +892,10 @@ footer {
         <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
       </a>
     </div>
-    <h1 class="hero-title">noahbntt</h1>
+    <div class="hero-title-row">
+      <h1 class="hero-title">noahbntt</h1>
+      <a class="presets-pill" href="#presets" aria-label="Découvrir les presets Lightroom">Presets</a>
+    </div>
     <p class="hero-sub">Photographe passionné de sports et d'astronomie.</p>
 
     <div class="category-hub">
@@ -784,6 +1078,69 @@ footer {
   </div>
 </section>
 
+<section id="presets">
+  <div class="section-header">
+    <span class="section-title">Presets Lightroom</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="presets-layout">
+
+    <!-- Aperçu interactif -->
+    <div class="ba-viewer">
+      <div class="ba-slider" id="ba-slider" data-n="1">
+        <img class="ba-before" id="ba-before" src="photos/presets/preset1-before.jpg" alt="Photo originale (RAW) — avant preset" draggable="false" />
+        <img class="ba-after"  id="ba-after"  src="photos/presets/preset1-after.jpg"  alt="Photo avec le preset 1 — après" draggable="false" />
+        <span class="ba-label before">Avant</span>
+        <span class="ba-label after">Après</span>
+        <div class="ba-handle" id="ba-handle" role="slider" tabindex="0"
+             aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="ba-knob">
+            <svg viewBox="0 0 24 24"><polyline points="9 6 3 12 9 18"></polyline><polyline points="15 6 21 12 15 18"></polyline></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="preset-picker" id="preset-picker" role="group" aria-label="Choisir un preset">
+        <button class="preset-btn active" data-preset="1" aria-pressed="true">1</button>
+        <button class="preset-btn" data-preset="2" aria-pressed="false">2</button>
+        <button class="preset-btn" data-preset="3" aria-pressed="false">3</button>
+        <button class="preset-btn" data-preset="4" aria-pressed="false">4</button>
+        <button class="preset-btn" data-preset="5" aria-pressed="false">5</button>
+        <button class="preset-btn" data-preset="6" aria-pressed="false">6</button>
+        <button class="preset-btn" data-preset="7" aria-pressed="false">7</button>
+        <button class="preset-btn" data-preset="8" aria-pressed="false">8</button>
+      </div>
+      <p class="preset-hint">Glissez le curseur pour comparer · Preset <span id="preset-current">1</span> / 8</p>
+    </div>
+
+    <!-- Infos produit -->
+    <div class="product-info">
+      <p class="product-eyebrow">Pack de 8 presets</p>
+      <h2 class="product-title">Pack Inspiration V1</h2>
+      <p class="product-desc">8 presets réalisés dans des grands stades de football, rugby, et basketball, pensés pour mettre en valeur les couleurs, les contrastes et donner un style artistique unique à vos photos.</p>
+
+      <ul class="product-details">
+        <li><span><strong>8 presets</strong> pour différentes ambiances de stade</span></li>
+        <li><span>Nocturne, plein soleil, salle couverte…</span></li>
+        <li><span>Lightroom Desktop <strong>(.xmp)</strong> &amp; Mobile <strong>(.dng)</strong></span></li>
+        <li><span>Guide d'installation PDF inclus</span></li>
+      </ul>
+
+      <div class="buy-row">
+        <!-- ▼▼ Remplacez le href par votre lien Gumroad ▼▼ -->
+        <a class="buy-btn" id="buy-btn" href="https://VOTRE-PSEUDO.gumroad.com/l/VOTRE-PRODUIT" target="_blank" rel="noopener">
+          Obtenir le pack
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <!-- <span class="buy-price">19 €</span> -->
+      </div>
+      <p class="buy-note">Téléchargement immédiat • Compatible Lightroom Desktop &amp; Mobile • Guide d'installation inclus</p>
+    </div>
+
+  </div>
+</section>
+
 <section id="about">
   <div class="section-header">
     <span class="section-title">À propos</span>
@@ -933,6 +1290,86 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
     btn.classList.toggle('open', !isOpen);
   });
 });
+
+/* ── PRESETS : COMPARATEUR AVANT / APRÈS ── */
+(function () {
+  const IMG_DIR = 'photos/presets/';       // dossier des images
+  const slider  = document.getElementById('ba-slider');
+  if (!slider) return;
+  const before  = document.getElementById('ba-before');
+  const after   = document.getElementById('ba-after');
+  const handle  = document.getElementById('ba-handle');
+  const buttons = document.querySelectorAll('.preset-btn');
+  const counter = document.getElementById('preset-current');
+  let pos = 50, dragging = false;
+
+  function setPos(p) {
+    pos = Math.max(0, Math.min(100, p));
+    slider.style.setProperty('--pos', pos + '%');
+    handle.setAttribute('aria-valuenow', Math.round(pos));
+  }
+  function posFromEvent(e) {
+    const r = slider.getBoundingClientRect();
+    return ((e.clientX - r.left) / r.width) * 100;
+  }
+
+  slider.addEventListener('pointerdown', e => {
+    dragging = true;
+    slider.setPointerCapture(e.pointerId);
+    slider.classList.add('dragging');
+    setPos(posFromEvent(e));
+  });
+  slider.addEventListener('pointermove', e => { if (dragging) setPos(posFromEvent(e)); });
+  const stop = e => {
+    dragging = false;
+    slider.classList.remove('dragging');
+    if (e && e.pointerId !== undefined && slider.hasPointerCapture(e.pointerId)) slider.releasePointerCapture(e.pointerId);
+  };
+  slider.addEventListener('pointerup', stop);
+  slider.addEventListener('pointercancel', stop);
+
+  handle.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  { setPos(pos - 3); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setPos(pos + 3); e.preventDefault(); }
+    if (e.key === 'Home') { setPos(0);   e.preventDefault(); }
+    if (e.key === 'End')  { setPos(100); e.preventDefault(); }
+  });
+
+  // Si une image manque, on affiche un fond neutre au lieu d'une icône cassée
+  [before, after].forEach(img => {
+    img.addEventListener('error', () => { img.style.visibility = 'hidden'; slider.classList.add('no-img'); });
+    img.addEventListener('load',  () => { img.style.visibility = 'visible'; });
+  });
+
+  // Précharge toutes les images en arrière-plan pour un changement instantané
+  function preload() {
+    for (let i = 1; i <= 8; i++) {
+      new Image().src = IMG_DIR + 'preset' + i + '-before.jpg';
+      new Image().src = IMG_DIR + 'preset' + i + '-after.jpg';
+    }
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(preload); else setTimeout(preload, 1500);
+
+  function loadPreset(n) {
+    slider.classList.remove('no-img');
+    slider.classList.add('is-switching');
+    slider.dataset.n = n;
+    setTimeout(() => {
+      before.src = IMG_DIR + 'preset' + n + '-before.jpg';
+      after.src  = IMG_DIR + 'preset' + n + '-after.jpg';
+      after.alt  = 'Photo avec le preset ' + n + ' — après';
+      setPos(50);
+      slider.classList.remove('is-switching');
+    }, 200);
+    counter.textContent = n;
+    buttons.forEach(b => {
+      const on = b.dataset.preset === String(n);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+  }
+  buttons.forEach(b => b.addEventListener('click', () => loadPreset(b.dataset.preset)));
+})();
 </script>
 </body>
 </html>
