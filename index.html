@@ -112,8 +112,8 @@ nav {
   padding: 0 40px;
   z-index: 200;
   background: rgba(11, 12, 14, 0.70);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -311,7 +311,6 @@ nav {
   background-position: center;
   filter: brightness(0.4) grayscale(0.2);
   transition: filter 0.3s ease, transform 0.3s ease;
-  will-change: filter, transform;
 }
 
 .hub-card-bg.dl-bg { background-position: center 30%; }
@@ -376,7 +375,6 @@ section:nth-child(even) { background: var(--bg2); }
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease;
-  will-change: opacity, transform;
 }
 
 .photo-item.visible {
@@ -528,23 +526,16 @@ footer {
   color: #0b0c0e;
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 700;
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
-  padding: 6px 11px;
+  padding: 9px 16px;
   border-radius: 999px;
   text-decoration: none;
   white-space: nowrap;
   vertical-align: middle;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-}
-.presets-pill::before {
-  content: '';
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: #0b0c0e;
-  opacity: 0.8;
 }
 .presets-pill:hover {
   background: var(--accent-light);
@@ -557,9 +548,9 @@ footer {
   justify-content: center;
   gap: 14px;
 }
-.hero-title-row .presets-pill { position: relative; top: 4px; }
+.hero-title-row .presets-pill { position: relative; top: 3px; }
 .nav-mobile-brand { display: flex; align-items: center; gap: 10px; }
-.nav-mobile-brand .presets-pill { font-size: 9px; padding: 5px 9px; }
+.nav-mobile-brand .presets-pill { font-size: 12px; padding: 8px 13px; }
 
 /* ── SECTION PRESETS ── */
 .presets-layout {
@@ -774,10 +765,24 @@ footer {
   stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
 }
 .buy-price {
+  display: flex; align-items: baseline; gap: 10px;
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 600;
-  font-size: 22px;
   color: var(--cream);
+}
+.buy-price .price-now { font-weight: 700; font-size: 26px; letter-spacing: -0.01em; }
+.buy-price .price-old {
+  font-weight: 500; font-size: 17px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.buy-price .price-tag {
+  font-weight: 600; font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent-light);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 3px;
+  padding: 4px 8px;
+  align-self: center;
 }
 .buy-note {
   margin-top: 16px;
@@ -817,7 +822,7 @@ footer {
   .preset-btn { font-size: 13px; }
   .buy-btn { width: 100%; }
   .buy-row { flex-direction: column; align-items: stretch; gap: 14px; }
-  .buy-price { text-align: center; }
+  .buy-price { justify-content: center; flex-wrap: wrap; }
   .buy-note { text-align: center; }
 
   .category-hub { gap: 10px; margin-top: 12px; }
@@ -892,10 +897,7 @@ footer {
         <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
       </a>
     </div>
-    <div class="hero-title-row">
-      <h1 class="hero-title">noahbntt</h1>
-      <a class="presets-pill" href="#presets" aria-label="Découvrir les presets Lightroom">Presets</a>
-    </div>
+    <h1 class="hero-title">noahbntt</h1>
     <p class="hero-sub">Photographe passionné de sports et d'astronomie.</p>
 
     <div class="category-hub">
@@ -1089,8 +1091,8 @@ footer {
     <!-- Aperçu interactif -->
     <div class="ba-viewer">
       <div class="ba-slider" id="ba-slider" data-n="1">
-        <img class="ba-before" id="ba-before" src="photos/presets/preset1-before.jpg" alt="Photo originale (RAW) — avant preset" draggable="false" />
-        <img class="ba-after"  id="ba-after"  src="photos/presets/preset1-after.jpg"  alt="Photo avec le preset 1 — après" draggable="false" />
+        <img class="ba-before" id="ba-before" src="photos/presets/preset1-before.webp" alt="Photo originale (RAW) — avant preset" draggable="false" />
+        <img class="ba-after"  id="ba-after"  src="photos/presets/preset1-after.webp"  alt="Photo avec le preset 1 — après" draggable="false" />
         <span class="ba-label before">Avant</span>
         <span class="ba-label after">Après</span>
         <div class="ba-handle" id="ba-handle" role="slider" tabindex="0"
@@ -1133,7 +1135,11 @@ footer {
           Obtenir le pack
           <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
-        <!-- <span class="buy-price">19 €</span> -->
+        <div class="buy-price">
+          <span class="price-now">12,90 €</span>
+          <span class="price-old">15,90 €</span>
+          <span class="price-tag">Offre de lancement</span>
+        </div>
       </div>
       <p class="buy-note">Téléchargement immédiat • Compatible Lightroom Desktop &amp; Mobile • Guide d'installation inclus</p>
     </div>
@@ -1262,6 +1268,7 @@ const photoObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
+      photoObserver.unobserve(entry.target);
     }
   });
 }, { threshold: 0.1 });
@@ -1344,19 +1351,20 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   // Précharge toutes les images en arrière-plan pour un changement instantané
   function preload() {
     for (let i = 1; i <= 8; i++) {
-      new Image().src = IMG_DIR + 'preset' + i + '-before.jpg';
-      new Image().src = IMG_DIR + 'preset' + i + '-after.jpg';
+      new Image().src = IMG_DIR + 'preset' + i + '-before.webp';
+      new Image().src = IMG_DIR + 'preset' + i + '-after.webp';
     }
   }
-  if ('requestIdleCallback' in window) requestIdleCallback(preload); else setTimeout(preload, 1500);
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!saveData) { if ('requestIdleCallback' in window) requestIdleCallback(preload); else setTimeout(preload, 1500); }
 
   function loadPreset(n) {
     slider.classList.remove('no-img');
     slider.classList.add('is-switching');
     slider.dataset.n = n;
     setTimeout(() => {
-      before.src = IMG_DIR + 'preset' + n + '-before.jpg';
-      after.src  = IMG_DIR + 'preset' + n + '-after.jpg';
+      before.src = IMG_DIR + 'preset' + n + '-before.webp';
+      after.src  = IMG_DIR + 'preset' + n + '-after.webp';
       after.alt  = 'Photo avec le preset ' + n + ' — après';
       setPos(50);
       slider.classList.remove('is-switching');
