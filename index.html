@@ -586,7 +586,7 @@ footer {
   pointer-events: none;
   -webkit-user-drag: none;
 }
-.ba-after {
+.ba_after {
   clip-path: inset(0 0 0 var(--pos));
   -webkit-clip-path: inset(0 0 0 var(--pos));
 }
@@ -1032,8 +1032,8 @@ footer {
     <!-- Aperçu interactif -->
     <div class="ba-viewer">
       <div class="ba-slider" id="ba-slider" data-n="1">
-        <img class="ba-before" id="ba-before" src="photos/presets/preset1-before.webp" alt="Original photo (RAW) — before preset" draggable="false" />
-        <img class="ba-after"  id="ba-after"  src="photos/presets/preset1-after.webp"  alt="Photo with preset 1 — after" draggable="false" />
+        <img class="ba_before" id="ba_before" src="photos/presets/preset1_before.webp" alt="Original photo (RAW) — before preset" draggable="false" />
+        <img class="ba_after"  id="ba_after"  src="photos/presets/preset1_after.webp"  alt="Photo with preset 1 — after" draggable="false" />
         <span class="ba-label before">Before</span>
         <span class="ba-label after">After</span>
         <div class="ba-handle" id="ba-handle" role="slider" tabindex="0"
@@ -1242,8 +1242,8 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   const IMG_DIR = 'photos/presets/';       // dossier des images
   const slider  = document.getElementById('ba-slider');
   if (!slider) return;
-  const before  = document.getElementById('ba-before');
-  const after   = document.getElementById('ba-after');
+  const before  = document.getElementById('ba_before');
+  const after   = document.getElementById('ba_after');
   const handle  = document.getElementById('ba-handle');
   const buttons = document.querySelectorAll('.preset-btn');
   const counter = document.getElementById('preset-current');
@@ -1290,8 +1290,8 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   // Précharge toutes les images en arrière-plan pour un changement instantané
   function preload() {
     for (let i = 1; i <= 8; i++) {
-      new Image().src = IMG_DIR + 'preset' + i + '-before.webp';
-      new Image().src = IMG_DIR + 'preset' + i + '-after.webp';
+      new Image().src = IMG_DIR + 'preset' + i + '_before.webp';
+      new Image().src = IMG_DIR + 'preset' + i + '_after.webp';
     }
   }
   const saveData = navigator.connection && navigator.connection.saveData;
@@ -1302,8 +1302,8 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
     slider.classList.add('is-switching');
     slider.dataset.n = n;
     setTimeout(() => {
-      before.src = IMG_DIR + 'preset' + n + '-before.webp';
-      after.src  = IMG_DIR + 'preset' + n + '-after.webp';
+      before.src = IMG_DIR + 'preset' + n + '_before.webp';
+      after.src  = IMG_DIR + 'preset' + n + '_after.webp';
       after.alt  = 'Photo with preset ' + n + ' — after';
       setPos(50);
       slider.classList.remove('is-switching');
