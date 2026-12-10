@@ -642,7 +642,7 @@ footer {
 
 /* Placeholder si l'image n'existe pas encore */
 .ba-slider.no-img::after {
-  content: 'Add your preset images' attr(data-n);
+  content: 'Add your preset images';
   position: absolute; left: 0; right: 0; bottom: 14px;
   text-align: center;
   font-size: 11px;
@@ -792,6 +792,61 @@ footer {
   letter-spacing: 0.03em;
 }
 
+
+/* Nom du preset */
+.preset-name { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; }
+.preset-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 500; font-size: 12px; letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.preset-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700; font-size: 22px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--cream);
+}
+.preset-name + .preset-picker { margin-top: 12px; }
+
+.title-sub { color: var(--muted); font-weight: 500; white-space: nowrap; }
+.pack-details {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pack-details .product-details { margin-bottom: 0; }
+.pack-details .buy-note { margin-top: 20px; }
+
+/* Compte à rebours de lancement */
+.buy-btn[hidden], .launch[hidden] { display: none; }
+.launch { margin-bottom: 22px; }
+.launch-label {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 500; font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 12px;
+}
+.countdown { display: flex; gap: 10px; max-width: 360px; }
+.cd-unit {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 14px 6px 10px;
+  text-align: center;
+}
+.cd-num {
+  display: block;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700; font-size: 30px; line-height: 1;
+  letter-spacing: -0.01em; color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+.cd-lab {
+  display: block; margin-top: 8px;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1200px) {
   .nav-links { gap: 20px; }
@@ -821,6 +876,8 @@ footer {
   .preset-picker { gap: 6px; }
   .preset-btn { font-size: 13px; }
   .buy-btn { width: 100%; }
+  .countdown { max-width: none; }
+  .cd-num { font-size: 26px; }
   .buy-row { flex-direction: column; align-items: stretch; gap: 14px; }
   .buy-price { justify-content: center; flex-wrap: wrap; }
   .buy-note { text-align: center; }
@@ -1044,6 +1101,11 @@ footer {
         </div>
       </div>
 
+      <div class="preset-name" aria-live="polite">
+        <span class="preset-num" id="preset-num">01</span>
+        <span class="preset-title" id="preset-title">BRUME</span>
+      </div>
+
       <div class="preset-picker" id="preset-picker" role="group" aria-label="Choose a preset">
         <button class="preset-btn active" data-preset="1" aria-pressed="true">1</button>
         <button class="preset-btn" data-preset="2" aria-pressed="false">2</button>
@@ -1054,25 +1116,27 @@ footer {
         <button class="preset-btn" data-preset="7" aria-pressed="false">7</button>
         <button class="preset-btn" data-preset="8" aria-pressed="false">8</button>
       </div>
-      <p class="preset-hint">Drag the slider to compare · Preset <span id="preset-current">1</span> / 8</p>
+      <p class="preset-hint">Drag the slider to compare</p>
     </div>
 
     <!-- Infos produit -->
     <div class="product-info">
-      <p class="product-eyebrow">Pack of 8 presets</p>
-      <h2 class="product-title">Pack Inspiration V1</h2>
-      <p class="product-desc">8 presets created in major football, rugby and basketball stadiums, designed to bring out colors and contrast and give your photos a unique artistic style.</p>
+      <h2 class="product-title">Pack Inspiration V1 <span class="title-sub">(8 presets)</span></h2>
 
-      <ul class="product-details">
-        <li><span><strong>8 presets</strong> for different stadium moods</span></li>
-        <li><span>Night games, bright sun, indoor arenas…</span></li>
-        <li><span>Lightroom Desktop <strong>(.xmp)</strong> &amp; Mobile <strong>(.dng)</strong></span></li>
-        <li><span>PDF installation guide included</span></li>
-      </ul>
+      <!-- Compte à rebours : remplacé automatiquement par le bouton d'achat le lundi 14 décembre 2026 à 18h (heure de Paris) -->
+      <div class="launch" id="launch">
+        <p class="launch-label" id="launch-label">Launching Monday, December 14 · 6:00 PM (Paris time)</p>
+        <div class="countdown" id="countdown" role="timer">
+          <div class="cd-unit"><span class="cd-num" id="cd-d">00</span><span class="cd-lab">Days</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-lab">Hours</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-lab">Min</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-lab">Sec</span></div>
+        </div>
+      </div>
 
       <div class="buy-row">
         <!-- ▼▼ Replace the href with your Gumroad link ▼▼ -->
-        <a class="buy-btn" id="buy-btn" href="https://VOTRE-PSEUDO.gumroad.com/l/VOTRE-PRODUIT" target="_blank" rel="noopener">
+        <a class="buy-btn" id="buy-btn" href="https://VOTRE-PSEUDO.gumroad.com/l/VOTRE-PRODUIT" target="_blank" rel="noopener" hidden>
           Get the pack
           <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
@@ -1082,7 +1146,20 @@ footer {
           <span class="price-tag">Launch offer</span>
         </div>
       </div>
-      <p class="buy-note">Instant download • Compatible with Lightroom Desktop &amp; Mobile • Installation guide included</p>
+
+      <!-- Détails du pack -->
+      <div class="pack-details">
+        <p class="product-desc">8 presets created in major football, rugby and basketball stadiums, designed to bring out colors and contrast and give your photos a unique artistic style.</p>
+
+        <ul class="product-details">
+          <li><span><strong>8 presets</strong> for different stadium moods</span></li>
+          <li><span>Night games, bright sun, indoor arenas…</span></li>
+          <li><span>Lightroom Desktop <strong>(.xmp)</strong> &amp; Mobile <strong>(.dng)</strong></span></li>
+          <li><span>PDF installation guide included</span></li>
+        </ul>
+
+        <p class="buy-note">Instant download • Compatible with Lightroom Desktop &amp; Mobile • Installation guide included</p>
+      </div>
     </div>
 
   </div>
@@ -1246,7 +1323,14 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   const after   = document.getElementById('ba_after');
   const handle  = document.getElementById('ba-handle');
   const buttons = document.querySelectorAll('.preset-btn');
-  const counter = document.getElementById('preset-current');
+  const numEl   = document.getElementById('preset-num');
+  const titleEl = document.getElementById('preset-title');
+  // Noms des 8 presets (dans l'ordre 1 → 8)
+  const NAMES = ['BRUME', 'MAJESTÉ', 'PRESENCE', 'YINGYANG', 'VICE CITY', 'ESPOIR', 'IMPACT', 'ANCESTRAL'];
+  buttons.forEach((b, i) => {
+    b.title = NAMES[i];
+    b.setAttribute('aria-label', 'Preset ' + (i + 1) + ' — ' + NAMES[i]);
+  });
   let pos = 50, dragging = false;
 
   function setPos(p) {
@@ -1298,17 +1382,20 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   if (!saveData) { if ('requestIdleCallback' in window) requestIdleCallback(preload); else setTimeout(preload, 1500); }
 
   function loadPreset(n) {
+    n = Number(n);
     slider.classList.remove('no-img');
     slider.classList.add('is-switching');
     slider.dataset.n = n;
     setTimeout(() => {
       before.src = IMG_DIR + 'preset' + n + '_before.webp';
       after.src  = IMG_DIR + 'preset' + n + '_after.webp';
-      after.alt  = 'Photo with preset ' + n + ' — after';
+      after.alt  = 'Photo with preset ' + n + ' (' + NAMES[n - 1] + ') — after';
       setPos(50);
       slider.classList.remove('is-switching');
     }, 200);
-    counter.textContent = n;
+    n = Number(n);
+    numEl.textContent = String(n).padStart(2, '0');
+    titleEl.textContent = NAMES[n - 1];
     buttons.forEach(b => {
       const on = b.dataset.preset === String(n);
       b.classList.toggle('active', on);
@@ -1316,6 +1403,49 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
     });
   }
   buttons.forEach(b => b.addEventListener('click', () => loadPreset(b.dataset.preset)));
+})();
+
+/* ── COMPTE À REBOURS DE LANCEMENT ── */
+(function () {
+  // Lundi 14 décembre 2026, 18h00 heure de Paris (UTC+1 en hiver)
+  const LAUNCH = new Date('2026-12-14T18:00:00+01:00').getTime();
+  const launch = document.getElementById('launch');
+  const label  = document.getElementById('launch-label');
+  const buyBtn = document.getElementById('buy-btn');
+  if (!launch || !buyBtn) return;
+  const el = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  // Tant que le lien Gumroad n'est pas renseigné, on n'affiche jamais un bouton cassé
+  const hasLink = !/VOTRE-PSEUDO/.test(buyBtn.getAttribute('href') || '');
+
+  function render(diff) {
+    const t = Math.max(0, Math.floor(diff / 1000));
+    el('cd-d').textContent = pad(Math.floor(t / 86400));
+    el('cd-h').textContent = pad(Math.floor(t % 86400 / 3600));
+    el('cd-m').textContent = pad(Math.floor(t % 3600 / 60));
+    el('cd-s').textContent = pad(t % 60);
+  }
+
+  function finish() {
+    if (hasLink) {
+      launch.hidden = true;
+      buyBtn.hidden = false;
+    } else {
+      render(0);
+      label.textContent = 'Launching now — check back in a moment';
+    }
+  }
+
+  function tick() {
+    const diff = LAUNCH - Date.now();
+    if (diff <= 0) { finish(); return true; }
+    render(diff);
+    return false;
+  }
+
+  if (!tick()) {
+    const id = setInterval(() => { if (tick()) clearInterval(id); }, 1000);
+  }
 })();
 </script>
 </body>
