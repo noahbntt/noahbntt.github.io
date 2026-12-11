@@ -1326,7 +1326,7 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   const numEl   = document.getElementById('preset-num');
   const titleEl = document.getElementById('preset-title');
   // Noms des 8 presets (dans l'ordre 1 → 8)
-  const NAMES = ['BRUME', 'MAJESTÉ', 'PRESENCE', 'YINGYANG', 'VICE CITY', 'ESPOIR', 'IMPACT', 'ANCESTRAL'];
+  const NAMES = ['BRUME', 'MAJESTÉ', 'PRÉSENCE', 'YINGYANG', 'VICE CITY', 'ESPOIR', 'IMPACT', 'ANCESTRAL'];
   buttons.forEach((b, i) => {
     b.title = NAMES[i];
     b.setAttribute('aria-label', 'Preset ' + (i + 1) + ' — ' + NAMES[i]);
