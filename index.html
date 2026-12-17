@@ -557,9 +557,9 @@ footer {
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
   gap: 56px;
-  align-items: start;
+  align-items: stretch;
   margin-top: 28px;
-  max-width: 980px;
+  max-width: 1040px;
 }
 
 .ba-viewer { width: 100%; }
@@ -573,7 +573,7 @@ footer {
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: var(--surface);
   cursor: ew-resize;
-  touch-action: pan-y;           /* le scroll vertical reste possible sur mobile */
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   --pos: 50%;
@@ -777,53 +777,42 @@ footer {
   letter-spacing: 0.03em;
 }
 
-/* Texte produit */
-.product-info { padding-top: 4px; }
-.product-eyebrow {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
+/* Colonne droite : optimisation de l'espace sur PC */
+.product-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 36px 40px;
+}
+.product-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 .product-title {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 700;
-  font-size: clamp(28px, 3.4vw, 40px);
+  font-size: clamp(28px, 3.2vw, 38px);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--cream);
-  margin-bottom: 16px;
 }
 .product-desc {
   font-weight: 300;
   line-height: 1.8;
   color: #94a3b8;
   font-size: 14px;
-  margin-bottom: 24px;
-  max-width: 460px;
+  max-width: 500px;
 }
-.product-details {
-  list-style: none;
-  display: flex; flex-direction: column;
-  gap: 10px;
-  margin-bottom: 30px;
+
+.product-action-area {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-.product-details li {
-  display: flex; align-items: center; gap: 12px;
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: 0.02em;
-}
-.product-details li::before {
-  content: '';
-  width: 16px; height: 1px;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-.product-details strong { color: var(--cream); font-weight: 600; }
 
 .buy-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .buy-btn {
@@ -872,14 +861,6 @@ footer {
   padding: 4px 8px;
   align-self: center;
 }
-.buy-note {
-  margin-top: 16px;
-  font-size: 11px;
-  line-height: 1.7;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-}
-
 
 /* Nom du preset */
 .preset-name { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; }
@@ -908,30 +889,22 @@ footer {
 .preset-name + .preset-picker { margin-top: 12px; }
 
 .title-sub { color: var(--muted); font-weight: 500; white-space: nowrap; }
-.pack-details {
-  margin-top: 30px;
-  padding-top: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-.pack-details .product-details { margin-bottom: 0; }
-.pack-details .buy-note { margin-top: 20px; }
 
 /* Compte à rebours de lancement */
-.buy-btn[hidden], .launch[hidden] { display: none; }
-.launch { margin-bottom: 22px; }
+.buy-btn[hidden], .buy-price[hidden], .launch[hidden] { display: none; }
+.launch { margin-bottom: 6px; }
 .launch-label {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 500; font-size: 11px; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--accent);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
-.countdown { display: flex; gap: 10px; max-width: 360px; }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 440px; }
 .cd-unit {
-  flex: 1;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
-  padding: 14px 6px 10px;
+  padding: 16px 8px 12px;
   text-align: center;
 }
 .cd-num {
@@ -955,6 +928,7 @@ footer {
 
 @media (max-width: 1024px) {
   .presets-layout { gap: 36px; }
+  .product-info { padding: 28px 30px; }
   .gallery { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .hub-card { width: calc(25% - 9px); }
   .category-hub { gap: 12px; }
@@ -971,8 +945,9 @@ footer {
   .hero-title-row { gap: 10px; }
   .hero-title-row .presets-pill { display: none; }
 
-  .presets-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 20px; }
+  .presets-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 20px; align-items: start; }
   .ba-viewer { max-width: 460px; margin: 0 auto; width: 100%; }
+  .product-info { padding: 24px 20px; }
   .preset-picker { gap: 6px; }
   .preset-btn { font-size: 13px; }
   .buy-btn { width: 100%; }
@@ -980,7 +955,6 @@ footer {
   .cd-num { font-size: 26px; }
   .buy-row { flex-direction: column; align-items: stretch; gap: 14px; }
   .buy-price { justify-content: center; flex-wrap: wrap; }
-  .buy-note { text-align: center; }
 
   .category-hub { gap: 10px; margin-top: 12px; }
   .hub-card { width: calc(50% - 5px); height: 100px; }
@@ -1098,7 +1072,6 @@ footer {
     <div class="photo-item" data-src="photos/ligue2/IMG_1629_11zon.webp"><img src="photos/ligue2/IMG_1629_11zon.webp" alt="Football" loading="lazy" /></div>
     <div class="photo-item" data-src="photos/ligue2/raf-mhsc-noahbntt-05_11zon.webp"><img src="photos/ligue2/raf-mhsc-noahbntt-05_11zon.webp" alt="Football" loading="lazy" /></div>
     <div class="photo-item" data-src="photos/ligue2/raf-mhsc-noahbntt-15_11zon.webp"><img src="photos/ligue2/raf-mhsc-noahbntt-15_11zon.webp" alt="Football" loading="lazy" /></div>
-    
     <div class="photo-item" data-src="photos/ligue2/raf-mhsc-noahbntt-06_11zon.webp"><img src="photos/ligue2/raf-mhsc-noahbntt-06_11zon.webp" alt="Football" loading="lazy" /></div>
   </div>
 </section>
@@ -1227,44 +1200,34 @@ footer {
 
     <!-- Infos produit -->
     <div class="product-info">
-      <h2 class="product-title">Inspiration Pack V1 <span class="title-sub">(8 presets)</span></h2>
-
-      <!-- Compte à rebours : remplacé automatiquement par le bouton d'achat le lundi 14 décembre 2026 à 18h (heure de Paris) -->
-      <div class="launch" id="launch">
-        <p class="launch-label" id="launch-label">Launching Wednesday, December 16 · 6:00 PM (Paris time)</p>
-        <div class="countdown" id="countdown" role="timer">
-          <div class="cd-unit"><span class="cd-num" id="cd-d">00</span><span class="cd-lab">Days</span></div>
-          <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-lab">Hours</span></div>
-          <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-lab">Min</span></div>
-          <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-lab">Sec</span></div>
-        </div>
-      </div>
-
-      <div class="buy-row">
-        <!-- ▼▼ Replace the href with your Gumroad link ▼▼ -->
-        <a class="buy-btn" id="buy-btn" href="https://noahbntt.gumroad.com/l/inspiration-pack-v1" target="_blank" rel="noopener" hidden>
-          Get the pack
-          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-        <div class="buy-price">
-          <span class="price-now">14,90 €</span>
-          <span class="price-old">19,90 €</span>
-          <span class="price-tag">Launch offer</span>
-        </div>
-      </div>
-
-      <!-- Détails du pack -->
-      <div class="pack-details">
+      <div class="product-top">
+        <h2 class="product-title">Inspiration Pack V1 <span class="title-sub">(8 presets)</span></h2>
         <p class="product-desc">8 presets created in major football, rugby and basketball stadiums, designed to bring out colors and contrast and give your photos a unique artistic style.</p>
+      </div>
 
-        <ul class="product-details">
-          <li><span><strong>8 presets</strong> for different stadium moods</span></li>
-          <li><span>Night games, bright sun, indoor arenas…</span></li>
-          <li><span>Lightroom Desktop <strong>(.xmp)</strong> &amp; Mobile <strong>(.dng)</strong></span></li>
-          <li><span>PDF installation guide included</span></li>
-        </ul>
+      <div class="product-action-area">
+        <div class="launch" id="launch">
+          <p class="launch-label" id="launch-label">Launching Saturday, December 26 · 6:00 PM (Paris time)</p>
+          <div class="countdown" id="countdown" role="timer">
+            <div class="cd-unit"><span class="cd-num" id="cd-d">00</span><span class="cd-lab">Days</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-lab">Hours</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-lab">Min</span></div>
+            <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-lab">Sec</span></div>
+          </div>
+        </div>
 
-        <p class="buy-note">Instant download • Compatible with Lightroom Desktop &amp; Mobile • Installation guide included</p>
+        <div class="buy-row">
+          <!-- ▼▼ Replace the href with your Gumroad link ▼▼ -->
+          <a class="buy-btn" id="buy-btn" href="https://noahbntt.gumroad.com/l/inspiration-pack-v1" target="_blank" rel="noopener" hidden>
+            Get the pack
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <div class="buy-price" id="buy-price" hidden>
+            <span class="price-now">12,99 €</span>
+            <span class="price-old">15,99 €</span>
+            <span class="price-tag">Launch offer</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1422,7 +1385,6 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
 
 /* ── PRESETS & COMPTE À REBOURS DE LANCEMENT ── */
 (function () {
-  // Lundi 14 décembre 2026, 18h00 heure de Paris (UTC+1 en hiver)
   const LAUNCH = new Date('2026-12-26T18:00:00+01:00').getTime();
   const IMG_DIR = 'photos/presets/';
   const NAMES = ['BRUME', 'MAJESTÉ', 'PRÉSENCE', 'YINGYANG', 'VICE CITY', 'ESPOIR', 'IMPACT', 'ANCESTRAL'];
@@ -1522,9 +1484,10 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   buttons.forEach(b => b.addEventListener('click', () => loadPreset(b.dataset.preset)));
 
   /* Compte à rebours */
-  const launch = document.getElementById('launch');
-  const label  = document.getElementById('launch-label');
-  const buyBtn = document.getElementById('buy-btn');
+  const launch   = document.getElementById('launch');
+  const label    = document.getElementById('launch-label');
+  const buyBtn   = document.getElementById('buy-btn');
+  const buyPrice = document.getElementById('buy-price');
   if (!launch || !buyBtn) return;
   const el = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
@@ -1546,6 +1509,7 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
     if (hasLink) {
       launch.hidden = true;
       buyBtn.hidden = false;
+      if (buyPrice) buyPrice.hidden = false;
     } else {
       render(0);
       label.textContent = 'Launching now — check back in a moment';
@@ -1555,6 +1519,7 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   function tick() {
     const diff = LAUNCH - Date.now();
     if (diff <= 0) { finish(); return true; }
+    if (buyPrice) buyPrice.hidden = true;
     render(diff);
     return false;
   }
@@ -1566,3 +1531,4 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
 </script>
 </body>
 </html>
+```[cite: 2]
