@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lightroom Presets — Inspiration Pack V1 | noahbntt</title>
+<meta name="description" content="Inspiration Pack V1: 8 Lightroom presets created in major football, rugby and basketball stadiums, by sports photographer noahbntt." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="photos/noah.jpg" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-presets">
+
+<nav>
+  <a class="nav-brand" href="index.html">noahbntt</a>
+  <ul class="nav-links">
+    <li><a href="index.html#ligue2">Football<span class="nav-dot"></span></a></li>
+    <li><a href="index.html#football">Rugby<span class="nav-dot"></span></a></li>
+    <li><a href="index.html#basketball">Basketball<span class="nav-dot"></span></a></li>
+    <li><a href="index.html#diamondleague">Athletics<span class="nav-dot"></span></a></li>
+    <li><a href="presets.html" class="active">Presets<span class="nav-dot"></span></a></li>
+    <li><a href="index.html#about">About<span class="nav-dot"></span></a></li>
+    <li><a href="index.html#contact">Contact<span class="nav-dot"></span></a></li>
+  </ul>
+</nav>
+
+<div class="nav-mobile">
+  <div class="nav-mobile-brand">
+    <a class="nav-mobile-logo" href="index.html">noahbntt</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#ligue2" class="mobile-link">Football</a>
+  <a href="index.html#football" class="mobile-link">Rugby</a>
+  <a href="index.html#basketball" class="mobile-link">Basketball</a>
+  <a href="index.html#diamondleague" class="mobile-link">Athletics</a>
+  <a href="presets.html" class="mobile-link">Presets</a>
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+</div>
+
+<section id="presets">
+  <div class="section-header">
+    <h1 class="section-title">Lightroom Presets</h1>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="presets-layout">
+
+    <!-- Aperçu interactif -->
+    <div class="ba-viewer">
+      <div class="ba-slider" id="ba-slider" data-n="1">
+        <img class="ba_before" id="ba_before" src="photos/presets/preset1-before.webp" alt="Original photo (RAW) — before preset" draggable="false" />
+        <img class="ba_after"  id="ba_after"  src="photos/presets/preset1-after.webp"  alt="Photo with preset 1 (BRUME) — after" draggable="false" />
+        <span class="ba-label before">Before</span>
+        <span class="ba-label after">After</span>
+        <div class="ba-caption" aria-live="polite">
+          <span class="preset-num" id="preset-num">01</span>
+          <span class="preset-title" id="preset-title">BRUME</span>
+        </div>
+        <div class="ba-handle" id="ba-handle" role="slider" tabindex="0"
+             aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="ba-knob">
+            <svg viewBox="0 0 24 24"><polyline points="9 6 3 12 9 18"></polyline><polyline points="15 6 21 12 15 18"></polyline></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="preset-picker" id="preset-picker" role="group" aria-label="Choose a preset">
+        <button class="preset-btn active" data-preset="1" aria-pressed="true">1</button>
+        <button class="preset-btn" data-preset="2" aria-pressed="false">2</button>
+        <button class="preset-btn" data-preset="3" aria-pressed="false">3</button>
+        <button class="preset-btn" data-preset="4" aria-pressed="false">4</button>
+        <button class="preset-btn" data-preset="5" aria-pressed="false">5</button>
+        <button class="preset-btn" data-preset="6" aria-pressed="false">6</button>
+        <button class="preset-btn" data-preset="7" aria-pressed="false">7</button>
+        <button class="preset-btn" data-preset="8" aria-pressed="false">8</button>
+      </div>
+    </div>
+
+    <!-- Infos produit -->
+    <div class="product-info">
+      <div class="product-visual">
+        <img class="product-mockup" src="photos/presets/Design sans titre.webp" alt="Inspiration Pack V1 — 8 Lightroom Presets by noahbntt" loading="lazy" onerror="this.closest('.product-info').classList.add('no-mockup')" />
+      </div>
+
+      <div class="product-content">
+        <h2 class="product-title">Inspiration Pack V1 <span class="title-sub">(8 presets)</span></h2>
+
+        <p class="product-desc">8 presets created in major football, rugby and basketball stadiums, designed to bring out colors and contrast and give your photos a unique artistic style.</p>
+
+        <div class="product-action-area">
+          <div class="buy-price" id="buy-price">
+            <span class="price-now">14,90 €</span>
+            <span class="price-old">19,90 €</span>
+            <span class="price-tag">Launch offer</span>
+          </div>
+          <a class="buy-btn" id="buy-btn" href="https://noahbntt.gumroad.com/l/inspiration-pack-v1" target="_blank" rel="noopener">
+            Get the pack
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <!-- Preset sélectionné, vendu à l'unité (lien et nom accessible mis à jour par le script) -->
+          <a class="single-btn" id="single-btn" href="https://noahbntt.gumroad.com/l/brume" target="_blank" rel="noopener" aria-label="Buy BRUME only">
+            <span class="single-label">This preset only</span>
+            <span class="single-price" id="single-price">4,90 €</span>
+          </a>
+          <p class="single-note">Save 62% with the full pack</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 noahbntt</span>
+  <span>Albi, France</span>
+</footer>
+
+<script>
+/* ── HAMBURGER ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.contains('open');
+  if (isOpen) {
+    mobileMenu.classList.remove('open');
+    mobileMenu.style.display = 'none';
+    hamburger.classList.remove('open');
+  } else {
+    mobileMenu.style.display = 'flex';
+    requestAnimationFrame(() => mobileMenu.classList.add('open'));
+    hamburger.classList.add('open');
+  }
+});
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    mobileMenu.style.display = 'none';
+    hamburger.classList.remove('open');
+  });
+});
+
+/* ── PRESETS : COMPARATEUR AVANT / APRÈS ── */
+(function () {
+  const IMG_DIR = 'photos/presets/';
+  const NAMES = ['BRUME', 'MAJESTÉ', 'PRÉSENCE', 'YINGYANG', 'VICE CITY', 'ESPOIR', 'IMPACT', 'ANCESTRAL'];
+  // Liens Gumroad des presets vendus à l'unité (même ordre que NAMES)
+  const GUMROAD = 'https://noahbntt.gumroad.com/l/';
+  const SLUGS = ['brume', 'majeste', 'presence', 'yingyang', 'vice-city', 'espoir', 'impact', 'ancestral'];
+
+  const slider  = document.getElementById('ba-slider');
+  if (!slider) return;
+  const before  = document.getElementById('ba_before');
+  const after   = document.getElementById('ba_after');
+  const handle  = document.getElementById('ba-handle');
+  const buttons = document.querySelectorAll('.preset-btn');
+  const numEl   = document.getElementById('preset-num');
+  const titleEl = document.getElementById('preset-title');
+  const singleBtn  = document.getElementById('single-btn');
+
+  buttons.forEach((b, i) => {
+    b.title = NAMES[i];
+    b.setAttribute('aria-label', 'Preset ' + (i + 1) + ' — ' + NAMES[i]);
+  });
+
+  let pos = 50, dragging = false, touched = false, peekRaf = null;
+
+  function setPos(p) {
+    pos = Math.max(0, Math.min(100, p));
+    slider.style.setProperty('--pos', pos + '%');
+    handle.setAttribute('aria-valuenow', Math.round(pos));
+  }
+  function posFromEvent(e) {
+    const r = slider.getBoundingClientRect();
+    return ((e.clientX - r.left) / r.width) * 100;
+  }
+
+  slider.addEventListener('pointerdown', e => {
+    touched = true; cancelAnimationFrame(peekRaf);
+    dragging = true;
+    slider.setPointerCapture(e.pointerId);
+    slider.classList.add('dragging');
+    setPos(posFromEvent(e));
+  });
+  slider.addEventListener('pointermove', e => { if (dragging) setPos(posFromEvent(e)); });
+  const stop = e => {
+    dragging = false;
+    slider.classList.remove('dragging');
+    if (e && e.pointerId !== undefined && slider.hasPointerCapture(e.pointerId)) slider.releasePointerCapture(e.pointerId);
+  };
+  slider.addEventListener('pointerup', stop);
+  slider.addEventListener('pointercancel', stop);
+
+  handle.addEventListener('keydown', e => {
+    touched = true; cancelAnimationFrame(peekRaf);
+    if (e.key === 'ArrowLeft')  { setPos(pos - 3); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setPos(pos + 3); e.preventDefault(); }
+    if (e.key === 'Home') { setPos(0);   e.preventDefault(); }
+    if (e.key === 'End')  { setPos(100); e.preventDefault(); }
+  });
+
+  [before, after].forEach(img => {
+    img.addEventListener('error', () => { img.style.visibility = 'hidden'; slider.classList.add('no-img'); });
+    img.addEventListener('load',  () => { img.style.visibility = 'visible'; });
+  });
+
+  // Précharge toutes les images avant/après pour un changement instantané
+  function preload() {
+    for (let i = 1; i <= 8; i++) {
+      new Image().src = IMG_DIR + 'preset' + i + '-before.webp';
+      new Image().src = IMG_DIR + 'preset' + i + '-after.webp';
+    }
+  }
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!saveData) {
+    if ('requestIdleCallback' in window) requestIdleCallback(preload);
+    else setTimeout(preload, 1500);
+  }
+
+  function loadPreset(n) {
+    n = Number(n);
+    slider.dataset.n = n;
+    slider.classList.remove('no-img');
+    slider.classList.add('is-switching');
+    setTimeout(() => {
+      before.src = IMG_DIR + 'preset' + n + '-before.webp';
+      after.src  = IMG_DIR + 'preset' + n + '-after.webp';
+      after.alt  = 'Photo with preset ' + n + ' (' + NAMES[n - 1] + ') — after';
+      setPos(50);
+      slider.classList.remove('is-switching');
+    }, 200);
+
+    numEl.textContent = String(n).padStart(2, '0');
+    titleEl.textContent = NAMES[n - 1];
+    singleBtn.href = GUMROAD + SLUGS[n - 1];
+    singleBtn.setAttribute('aria-label', 'Buy ' + NAMES[n - 1] + ' only');
+    buttons.forEach(b => {
+      const on = b.dataset.preset === String(n);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+  }
+  buttons.forEach(b => b.addEventListener('click', () => { touched = true; cancelAnimationFrame(peekRaf); loadPreset(b.dataset.preset); }));
+
+  // Au premier affichage, le curseur balaie la photo une fois pour montrer qu'il est glissable
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const peekObserver = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      peekObserver.disconnect();
+      const t0 = performance.now(), dur = 1800;
+      const step = t => {
+        if (touched) return;
+        const k = Math.min(1, (t - t0) / dur);
+        setPos(50 + 22 * Math.sin(k * Math.PI * 2));
+        if (k < 1) peekRaf = requestAnimationFrame(step); else setPos(50);
+      };
+      setTimeout(() => { if (!touched) peekRaf = requestAnimationFrame(step); }, 400);
+    }, { threshold: 0.6 });
+    peekObserver.observe(slider);
+  }
+})();
+</script>
+</body>
+</html>
