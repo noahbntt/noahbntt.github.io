@@ -819,6 +819,38 @@ footer {
 }
 .buy-btn:hover svg { transform: translateX(4px); }
 
+/* Preset à l'unité : bouton secondaire qui suit le preset sélectionné */
+.single-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px 20px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.single-btn:hover {
+  border-color: var(--accent-light);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+.single-price { font-weight: 700; letter-spacing: 0; color: var(--accent-light); }
+.single-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.single-btn:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1200px) {
   .nav-links { gap: 20px; }
@@ -1110,6 +1142,12 @@ footer {
           Get the pack
           <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
+        <!-- Preset sélectionné, vendu à l'unité (nom, lien et prix mis à jour par le script) -->
+        <a class="single-btn" id="single-btn" href="https://noahbntt.gumroad.com/l/brume" target="_blank" rel="noopener" aria-label="Buy BRUME only">
+          <span class="single-label"><span id="single-name">BRUME</span> only</span>
+          <span class="single-price" id="single-price">4,90 €</span>
+        </a>
+        <p class="single-note">Save 62% with the full pack</p>
       </div>
     </div>
 
@@ -1269,6 +1307,9 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
 (function () {
   const IMG_DIR = 'photos/presets/';
   const NAMES = ['BRUME', 'MAJESTÉ', 'PRÉSENCE', 'YINGYANG', 'VICE CITY', 'ESPOIR', 'IMPACT', 'ANCESTRAL'];
+  // Liens Gumroad des presets vendus à l'unité (même ordre que NAMES)
+  const GUMROAD = 'https://noahbntt.gumroad.com/l/';
+  const SLUGS = ['brume', 'majeste', 'presence', 'yingyang', 'vice-city', 'espoir', 'impact', 'ancestral'];
 
   const slider  = document.getElementById('ba-slider');
   if (!slider) return;
@@ -1278,6 +1319,8 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   const buttons = document.querySelectorAll('.preset-btn');
   const numEl   = document.getElementById('preset-num');
   const titleEl = document.getElementById('preset-title');
+  const singleBtn  = document.getElementById('single-btn');
+  const singleName = document.getElementById('single-name');
 
   buttons.forEach((b, i) => {
     b.title = NAMES[i];
@@ -1353,6 +1396,9 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
 
     numEl.textContent = String(n).padStart(2, '0');
     titleEl.textContent = NAMES[n - 1];
+    singleName.textContent = NAMES[n - 1];
+    singleBtn.href = GUMROAD + SLUGS[n - 1];
+    singleBtn.setAttribute('aria-label', 'Buy ' + NAMES[n - 1] + ' only');
     buttons.forEach(b => {
       const on = b.dataset.preset === String(n);
       b.classList.toggle('active', on);
