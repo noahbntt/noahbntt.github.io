@@ -714,19 +714,29 @@ footer {
 #presets { background-image: radial-gradient(ellipse 60% 50% at 25% 35%, rgba(138, 153, 173, 0.08), transparent 70%); }
 
 .product-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  grid-template-areas: "title visual" "desc desc" "action action";
+  column-gap: 20px;
+  align-items: center;
+  align-content: center;
   max-width: 460px;
   padding: 8px 0;
 }
+.product-content { display: contents; }
+.product-title { grid-area: title; }
+.product-visual { grid-area: visual; position: relative; }
+.product-desc { grid-area: desc; }
+.product-action-area { grid-area: action; }
 
-.product-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px;
-  gap: 28px;
-  align-items: start;
+/* Si le mockup est introuvable, on retire sa colonne */
+.product-info.no-mockup {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "desc" "action";
+  max-width: 460px;
 }
+.product-info.no-mockup .product-visual { display: none; }
+.product-info.no-mockup .product-content { display: contents; }
 
 .product-title {
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -755,20 +765,45 @@ footer {
 }
 
 .product-mockup {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
 }
-.product-mockup:hover { transform: translateY(-4px) scale(1.03); }
+.product-visual:hover .product-mockup {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 34px 64px rgba(0, 0, 0, 0.7);
+}
+
+/* PC : le mockup devient un vrai visuel, à gauche du texte */
+@media (min-width: 1180px) {
+  .presets-layout { max-width: 1240px; }
+  .product-info {
+    grid-template-columns: clamp(220px, 22vw, 300px) minmax(0, 1fr);
+    grid-template-areas: "visual content";
+    column-gap: 44px;
+    max-width: none;
+  }
+  .product-content { display: block; grid-area: content; }
+  .product-visual::before {
+    content: '';
+    position: absolute; inset: -14%;
+    background: radial-gradient(closest-side, rgba(138, 153, 173, 0.28), transparent 75%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .product-mockup { box-shadow: 0 32px 64px rgba(0, 0, 0, 0.65); }
+}
 
 .product-action-area { margin-top: 40px; }
 
 .buy-price {
-  display: flex; align-items: baseline; gap: 12px;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px;
   font-family: 'Bricolage Grotesque', sans-serif;
   color: var(--cream);
 }
@@ -859,7 +894,6 @@ footer {
 
 @media (max-width: 1024px) {
   .presets-layout { gap: 36px; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; }
-  .product-header { grid-template-columns: minmax(0, 1fr) 100px; gap: 20px; }
   .gallery { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .hub-card { width: calc(25% - 9px); }
   .category-hub { gap: 12px; }
@@ -879,7 +913,7 @@ footer {
   .presets-layout { grid-template-columns: 1fr; gap: 32px; margin-top: 20px; align-items: start; }
   .ba-viewer { max-width: 460px; margin: 0 auto; width: 100%; }
   .product-info { max-width: 460px; margin: 0 auto; width: 100%; padding: 0; }
-  .product-header { grid-template-columns: minmax(0, 1fr) 96px; gap: 18px; align-items: center; }
+  .product-info { grid-template-columns: minmax(0, 1fr) 96px; column-gap: 18px; }
   .product-title { font-size: 30px; }
   .product-desc { margin-top: 16px; }
   .product-action-area { margin-top: 30px; }
@@ -1123,31 +1157,32 @@ footer {
 
     <!-- Infos produit -->
     <div class="product-info">
-      <div class="product-header">
-        <div>
-          <h2 class="product-title">Inspiration Pack V1 <span class="title-sub">(8 presets)</span></h2>
-        </div>
-        <img class="product-mockup" src="photos/presets/Design sans titre.webp" alt="Inspiration Pack V1 — 8 Lightroom Presets by noahbntt" loading="lazy" onerror="this.style.display='none'" />
+      <div class="product-visual">
+        <img class="product-mockup" src="photos/presets/Design sans titre.webp" alt="Inspiration Pack V1 — 8 Lightroom Presets by noahbntt" loading="lazy" onerror="this.closest('.product-info').classList.add('no-mockup')" />
       </div>
 
-      <p class="product-desc">8 presets created in major football, rugby and basketball stadiums, designed to bring out colors and contrast and give your photos a unique artistic style.</p>
+      <div class="product-content">
+        <h2 class="product-title">Inspiration Pack V1 <span class="title-sub">(8 presets)</span></h2>
 
-      <div class="product-action-area">
-        <div class="buy-price" id="buy-price">
-          <span class="price-now">14,90 €</span>
-          <span class="price-old">19,90 €</span>
-          <span class="price-tag">Launch offer</span>
+        <p class="product-desc">8 presets created in major football, rugby and basketball stadiums, designed to bring out colors and contrast and give your photos a unique artistic style.</p>
+
+        <div class="product-action-area">
+          <div class="buy-price" id="buy-price">
+            <span class="price-now">14,90 €</span>
+            <span class="price-old">19,90 €</span>
+            <span class="price-tag">Launch offer</span>
+          </div>
+          <a class="buy-btn" id="buy-btn" href="https://noahbntt.gumroad.com/l/inspiration-pack-v1" target="_blank" rel="noopener">
+            Get the pack
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <!-- Preset sélectionné, vendu à l'unité (lien et nom accessible mis à jour par le script) -->
+          <a class="single-btn" id="single-btn" href="https://noahbntt.gumroad.com/l/brume" target="_blank" rel="noopener" aria-label="Buy BRUME only">
+            <span class="single-label">This preset only</span>
+            <span class="single-price" id="single-price">4,90 €</span>
+          </a>
+          <p class="single-note">Save 62% with the full pack</p>
         </div>
-        <a class="buy-btn" id="buy-btn" href="https://noahbntt.gumroad.com/l/inspiration-pack-v1" target="_blank" rel="noopener">
-          Get the pack
-          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-        <!-- Preset sélectionné, vendu à l'unité (nom, lien et prix mis à jour par le script) -->
-        <a class="single-btn" id="single-btn" href="https://noahbntt.gumroad.com/l/brume" target="_blank" rel="noopener" aria-label="Buy BRUME only">
-          <span class="single-label"><span id="single-name">BRUME</span> only</span>
-          <span class="single-price" id="single-price">4,90 €</span>
-        </a>
-        <p class="single-note">Save 62% with the full pack</p>
       </div>
     </div>
 
@@ -1320,7 +1355,6 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
   const numEl   = document.getElementById('preset-num');
   const titleEl = document.getElementById('preset-title');
   const singleBtn  = document.getElementById('single-btn');
-  const singleName = document.getElementById('single-name');
 
   buttons.forEach((b, i) => {
     b.title = NAMES[i];
@@ -1396,7 +1430,6 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
 
     numEl.textContent = String(n).padStart(2, '0');
     titleEl.textContent = NAMES[n - 1];
-    singleName.textContent = NAMES[n - 1];
     singleBtn.href = GUMROAD + SLUGS[n - 1];
     singleBtn.setAttribute('aria-label', 'Buy ' + NAMES[n - 1] + ' only');
     buttons.forEach(b => {
