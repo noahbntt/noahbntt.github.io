@@ -875,6 +875,25 @@ footer {
 }
 .single-btn:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
 
+/* Pastille « 01 BRUME » + « only » (même look que la légende sur la photo) */
+.single-main { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-width: 0; }
+.single-chip {
+  display: inline-flex; align-items: baseline; gap: 10px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.single-btn:hover .single-chip { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); }
+.single-label { color: var(--cream); }
+.single-price { flex-shrink: 0; }
+@media (max-width: 420px) {
+  .single-btn { padding: 12px 14px; gap: 10px; }
+  .single-chip { padding: 7px 10px; gap: 8px; }
+  .single-chip .preset-title { font-size: 14px; }
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1200px) {
   .nav-links { gap: 20px; }
