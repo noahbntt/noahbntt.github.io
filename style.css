@@ -887,7 +887,7 @@ footer {
 }
 .single-btn:hover .single-chip { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); }
 .single-label { color: var(--cream); }
-.single-price { flex-shrink: 0; }
+.single-price { flex-shrink: 0; font-size: 20px; }
 @media (max-width: 420px) {
   .single-btn { padding: 12px 14px; gap: 10px; }
   .single-chip { padding: 7px 10px; gap: 8px; }
