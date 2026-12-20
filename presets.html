@@ -107,7 +107,13 @@
           </a>
           <!-- Preset sélectionné, vendu à l'unité (lien et nom accessible mis à jour par le script) -->
           <a class="single-btn" id="single-btn" href="https://noahbntt.gumroad.com/l/brume" target="_blank" rel="noopener" aria-label="Buy BRUME only">
-            <span class="single-label">This preset only</span>
+            <span class="single-main">
+              <span class="single-chip">
+                <span class="preset-num" id="single-num">01</span>
+                <span class="preset-title" id="single-name">BRUME</span>
+              </span>
+              <span class="single-label">only</span>
+            </span>
             <span class="single-price" id="single-price">4,90 €</span>
           </a>
           <p class="single-note">Save 62% with the full pack</p>
@@ -242,6 +248,8 @@ document.querySelectorAll('.mobile-link').forEach(link => {
     numEl.textContent = String(n).padStart(2, '0');
     titleEl.textContent = NAMES[n - 1];
     singleBtn.href = GUMROAD + SLUGS[n - 1];
+    document.getElementById('single-num').textContent = String(n).padStart(2, '0');
+    document.getElementById('single-name').textContent = NAMES[n - 1];
     singleBtn.setAttribute('aria-label', 'Buy ' + NAMES[n - 1] + ' only');
     buttons.forEach(b => {
       const on = b.dataset.preset === String(n);
