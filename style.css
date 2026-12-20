@@ -886,12 +886,14 @@ footer {
   transition: background 0.25s ease, border-color 0.25s ease;
 }
 .single-btn:hover .single-chip { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); }
-.single-label { color: var(--cream); }
+.single-label { color: var(--cream); font-size: 16px;  }
 .single-price { flex-shrink: 0; font-size: 20px; }
 @media (max-width: 420px) {
   .single-btn { padding: 12px 14px; gap: 10px; }
   .single-chip { padding: 7px 10px; gap: 8px; }
   .single-chip .preset-title { font-size: 14px; }
+  .single-label { font-size: 14px; }
+  .single-price { font-size: 18px; }
 }
 
 /* ── RESPONSIVE ── */
